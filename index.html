@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DH2ON Gaming Menu</title>
+    <style>
+        :root {
+            --primary-color: #0088cc;
+            --bg-dark: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --text-color: #ffffff;
+            --accent-color: #00d4ff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* DH2ON Arka Plan Deseni */
+        body::before {
+            content: "DH2ON DH2ON DH2ON DH2ON DH2ON";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            font-size: 5rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.03); /* Çok hafif görünürlük */
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-content: space-around;
+            z-index: -1;
+            pointer-events: none;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            transform: rotate(-10deg) scale(1.2);
+        }
+
+        .container {
+            width: 95%;
+            max-width: 550px;
+            margin-top: 40px;
+            padding-bottom: 120px;
+            z-index: 1;
+        }
+
+        /* Akordiyon - Hassasiyet */
+        .accordion {
+            background: linear-gradient(145deg, #1e1e1e, #141414);
+            border: 1px solid #333;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        .accordion-header {
+            padding: 18px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            background: rgba(255,255,255,0.03);
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .accordion-header:hover {
+            background: rgba(0, 136, 204, 0.1);
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 25px;
+            text-align: center;
+            border-top: 1px solid #333;
+            animation: fadeIn 0.4s ease;
+        }
+
+        /* Aim Bölümü */
+        .aim-section {
+            background: linear-gradient(145deg, #1e1e1e, #141414);
+            border: 1px solid #444;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .aim-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-color);
+        }
+
+        .features-list {
+            font-size: 0.85rem;
+            line-height: 1.8;
+            color: #ddd;
+            margin: 20px 0;
+            text-align: left;
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+            font-family: monospace;
+        }
+
+        /* Butonlar */
+        .btn {
+            display: block;
+            background: linear-gradient(to right, #0088cc, #00d4ff);
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-top: 15px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(0, 136, 204, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 136, 204, 0.5);
+        }
+
+        /* Sol Alt Sabit Kanal Butonu */
+        .fixed-footer {
+            position: fixed;
+            bottom: 25px;
+            left: 20px;
+            z-index: 100;
+        }
+
+        .telegram-badge {
+            background: #0088cc;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .pulse {
+            animation: pulse-animation 2s infinite;
+        }
+
+        @keyframes pulse-animation {
+            0% { box-shadow: 0 0 0 0px rgba(0, 136, 204, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 136, 204, 0); }
+            100% { box-shadow: 0 0 0 0px rgba(0, 136, 204, 0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 { letter-spacing: 2px; text-shadow: 0 2px 10px rgba(0,136,204,0.5); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="accordion">
+            <div class="accordion-header" onclick="toggleAccordion()">
+                <span>HASSASİYET PANELİ</span>
+                <span id="arrow">▼</span>
+            </div>
+            <div class="accordion-content" id="accContent">
+                <p style="margin-bottom: 15px;">Hassasiyet ayarlarını anlık görmek için resmi kanalımıza davetlisiniz.</p>
+                <a href="https://t.me/+pSJu3si9pjxhYjY0" class="btn">KANALA GİT VE GÖR</a>
+            </div>
+        </div>
+
+        <div class="aim-section">
+            <h2 style="color: var(--primary-color); margin-top: 0;">DH2ON AIM ASSIST</h2>
+            <div class="features-list">
+                𝗙𝗨𝗟𝗟 𝗕°𝗗𝗬 𝗛𝗘𝗔°𝗦𝗛°𝗧 <br>
+                𝗣𝗨𝗥𝗘 𝗪𝗛𝗜𝗧𝗘 𝗕𝗢𝗗𝗬 <br>
+                𝗫-𝗘𝗙𝗙𝗘𝗖𝗧 𝗔𝗗𝗗𝗘𝗗 <br>
+                𝗘𝗔𝗦𝗬 𝗛𝗦 𝗛𝗜𝗚𝗛 𝗗°𝗠𝗔𝗚𝗘 <br>
+                𝗔𝗜𝗠𝗕𝗢𝗧 𝗟𝗢𝗖𝗞 𝗛𝗘𝗔° <br>
+                𝗔𝗜𝗠 𝗔𝗦𝗦𝗜𝗦𝗧 𝗟𝗢𝗖𝗞 𝗛𝗘𝗔° <br>
+                𝗦𝗠𝗢𝗢𝗧𝗛 𝗚𝗥𝗔𝗣𝗛𝗜𝗖𝗦 <br>
+                𝗙𝗨𝗟𝗟 𝟲𝟬/𝟵𝟬/𝟭𝟮𝟬 𝗙𝗣𝗦 <br>
+                𝗙𝗨𝗟𝗟 𝗢𝗣𝗧𝗜𝗠𝗜𝗭𝗔𝗧𝗜𝗢𝗡 <br>
+                𝗡𝗢 𝗚𝗟𝗜𝗧𝗖𝗛 & 𝗡𝗢 𝗘𝗥𝗥𝗢𝗥 <br>
+                𝗥𝗢𝗢𝗠 𝗪𝗢𝗥𝗞𝗜𝗡𝗚 <br>
+                𝗦𝗣𝗘𝗖𝗜𝗔𝗟 𝗪𝗢𝗥𝗞 𝗧𝗗𝗠+𝗔𝗟𝗟 𝗠𝗔𝗣
+            </div>
+            <p style="font-size: 0.9rem; color: #aaa;">Dosyayı indirmek için Telegram'a yönlendiriliyorsunuz:</p>
+            <a href="https://t.me/+pSJu3si9pjxhYjY0" class="btn">TELEGRAMA GİT VE İNDİR</a>
+        </div>
+
+    </div>
+
+    <div class="fixed-footer">
+        <a href="https://t.me/+pSJu3si9pjxhYjY0" class="telegram-badge pulse">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" width="20" alt="tg">
+            <span>KANALA KATIL (TIKLA)</span>
+        </a>
+    </div>
+
+    <script>
+        function toggleAccordion() {
+            var content = document.getElementById("accContent");
+            var arrow = document.getElementById("arrow");
+            if (content.style.display === "block") {
+                content.style.display = "none";
+                arrow.innerText = "▼";
+            } else {
+                content.style.display = "block";
+                arrow.innerText = "▲";
+            }
+        }
+    </script>
+
+</body>
+</html>
